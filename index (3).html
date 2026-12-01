@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171713">
+  <meta name="description" content="An unofficial Jarocho Food Truck website concept with a sample stop and easy directions.">
+  <title>Jarocho’s Birria | Website Concept</title>
+  <style>
+    :root {
+      --ink: #191914;
+      --paper: #f8f3e9;
+      --cream: #fffaf0;
+      --red: #a92e1e;
+      --red-dark: #792015;
+      --gold: #f5bb42;
+      --green: #465c3b;
+      --muted: #706d63;
+      --line: rgba(25,25,20,.15);
+      --shadow: 0 18px 50px rgba(38,24,13,.12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 16px; line-height: 1.6; }
+    a { color: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    .notice { padding: 9px 18px; text-align: center; background: var(--gold); color: var(--ink); font-size: .82rem; font-weight: 750; letter-spacing: .025em; }
+    .site-header { position: sticky; z-index: 10; top: 0; background: rgba(23,23,19,.97); color: white; border-bottom: 1px solid rgba(255,255,255,.12); }
+    .nav-wrap { width: min(1180px, calc(100% - 40px)); min-height: 76px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: white; text-decoration: none; font-weight: 850; letter-spacing: -.04em; font-size: 1.15rem; }
+    .brand-mark { display: grid; width: 42px; height: 42px; place-items: center; background: var(--red); color: var(--gold); border-radius: 50% 50% 46% 46%; font-size: 1.25rem; transform: rotate(-7deg); }
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a { color: #f6f0e6; text-decoration: none; font-size: .93rem; font-weight: 650; }
+    .nav-links a:hover, .nav-links a:focus-visible { color: var(--gold); }
+    .nav-links .nav-cta { padding: 10px 16px; border-radius: 999px; background: var(--gold); color: var(--ink); }
+    .hero { overflow: hidden; position: relative; background: var(--ink); color: white; }
+    .hero::after { content: ""; position: absolute; width: 480px; height: 480px; border: 1px solid rgba(245,187,66,.18); border-radius: 50%; right: -190px; top: -220px; box-shadow: 0 0 0 36px rgba(245,187,66,.035), 0 0 0 72px rgba(245,187,66,.025); pointer-events: none; }
+    .hero-inner { width: min(1180px, calc(100% - 40px)); min-height: 540px; margin: auto; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 50px; padding: 60px 0 72px; position: relative; z-index: 1; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .15em; font-size: .78rem; font-weight: 800; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { margin: 16px 0 18px; max-width: 650px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(3rem, 6.4vw, 5.8rem); line-height: .98; letter-spacing: -.055em; }
+    .hero-copy { max-width: 550px; color: #e4dfd4; font-size: 1.1rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 19px; border: 0; border-radius: 999px; text-decoration: none; font: inherit; font-weight: 800; cursor: pointer; transition: transform .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--gold); color: var(--ink); }
+    .button-secondary { border: 1px solid rgba(255,255,255,.42); color: white; background: transparent; }
+    .hero-art { position: relative; min-height: 390px; display: grid; place-items: center; }
+    .art-card { width: min(100%, 460px); aspect-ratio: 1.15; border-radius: 48% 52% 44% 56% / 56% 42% 58% 44%; background: radial-gradient(ellipse at 55% 48%, #e9a638 0 29%, #c45227 30% 39%, #3f452b 40% 46%, #d6b278 47% 53%, #35271d 54% 100%); box-shadow: 0 28px 80px rgba(0,0,0,.4); transform: rotate(-7deg); position: relative; border: 11px solid #f2e6cf; }
+    .art-card::before, .art-card::after { content: ""; position: absolute; border-radius: 50%; background: #a83421; border: 6px solid #f4c94e; box-shadow: inset 0 0 0 7px #d9882d, 0 6px 12px rgba(0,0,0,.3); width: 43%; height: 38%; top: 25%; left: 14%; transform: rotate(22deg); }
+    .art-card::after { top: 43%; left: 46%; transform: rotate(-15deg); background: #9d2c1d; }
+    .art-spark { position: absolute; color: var(--gold); font-size: 2rem; }
+    .art-spark.one { top: 14%; left: 9%; } .art-spark.two { bottom: 14%; right: 5%; }
+    .art-caption { position: absolute; bottom: 4px; right: 0; max-width: 250px; padding: 10px 14px; border: 1px solid rgba(255,255,255,.16); border-radius: 14px; background: rgba(25,25,20,.86); color: #e6dfd1; font-size: .76rem; text-align: center; }
+    main { width: min(1180px, calc(100% - 40px)); margin: auto; }
+    .section { padding: 92px 0; scroll-margin-top: 90px; }
+    .section-heading { max-width: 680px; margin-bottom: 32px; }
+    .section-heading .eyebrow { color: var(--red); }
+    h2 { margin: 10px 0 12px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(2.2rem, 4.4vw, 3.4rem); line-height: 1.06; letter-spacing: -.045em; }
+    .section-heading p { color: var(--muted); font-size: 1.04rem; }
+    .location-section { padding-top: 72px; }
+    .location-card { display: grid; grid-template-columns: 1fr .9fr; overflow: hidden; border: 1px solid var(--line); border-radius: 26px; background: var(--cream); box-shadow: var(--shadow); }
+    .location-info { padding: clamp(26px, 5vw, 54px); }
+    .live-label { display: inline-flex; gap: 9px; align-items: center; padding: 6px 11px; border-radius: 999px; background: #f5e6bd; color: #69431b; font-size: .77rem; font-weight: 850; text-transform: uppercase; letter-spacing: .06em; }
+    .live-label::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #a66d20; }
+    .location-info h2 { margin-top: 20px; font-size: clamp(2rem, 3.5vw, 2.9rem); }
+    .address { margin: 22px 0 8px; font-size: 1.18rem; font-weight: 800; line-height: 1.4; }
+    .address-note { margin-bottom: 22px; color: var(--muted); }
+    .location-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .location-actions .button-primary { background: var(--red); color: white; }
+    .location-actions .button-light { color: var(--ink); border: 1px solid var(--line); background: white; }
+    .verify-note { margin: 20px 0 0; padding: 14px 16px; border-left: 4px solid var(--gold); background: #fff3d8; color: #514632; font-size: .91rem; }
+    .map-panel { min-height: 360px; display: grid; place-items: center; padding: 32px; background-color: #dce3d3; background-image: linear-gradient(31deg, transparent 45%, rgba(255,255,255,.82) 46% 50%, transparent 51%), linear-gradient(118deg, transparent 37%, rgba(255,255,255,.8) 38% 42%, transparent 43%), linear-gradient(165deg, transparent 57%, rgba(255,255,255,.75) 58% 62%, transparent 63%), radial-gradient(ellipse at 73% 20%, #b9c9a8 0 13%, transparent 14%), radial-gradient(ellipse at 22% 74%, #b9c9a8 0 18%, transparent 19%); position: relative; }
+    .map-panel::before { content: ""; position: absolute; width: 82%; height: 64%; border: 3px dashed rgba(70,92,59,.45); border-radius: 48% 43% 50% 40%; transform: rotate(-19deg); }
+    .map-pin { z-index: 1; display: grid; place-items: center; width: 78px; height: 78px; border: 7px solid white; border-radius: 50% 50% 50% 8px; background: var(--red); color: white; box-shadow: 0 10px 22px rgba(0,0,0,.2); font-size: 1.7rem; transform: rotate(-45deg); }
+    .map-pin span { transform: rotate(45deg); }
+    .map-label { position: absolute; bottom: 24px; left: 24px; padding: 9px 13px; border-radius: 11px; background: white; box-shadow: 0 6px 18px rgba(0,0,0,.12); font-size: .82rem; font-weight: 750; }
+    .steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .step { min-height: 208px; padding: 24px; border: 1px solid var(--line); border-radius: 20px; background: var(--cream); }
+    .step-icon { display: grid; width: 42px; height: 42px; place-items: center; margin-bottom: 18px; border-radius: 13px; background: #f4e4bf; font-size: 1.25rem; }
+    .step h3 { margin-bottom: 8px; font-family: Georgia, "Times New Roman", serif; font-size: 1.35rem; }
+    .step p { margin: 0; color: var(--muted); }
+    .menu-feature { display: grid; grid-template-columns: .8fr 1.2fr; align-items: center; gap: 48px; padding: clamp(28px, 5vw, 56px); border-radius: 28px; background: var(--green); color: white; }
+    .menu-feature h2 { color: white; }
+    .menu-feature p { color: #e4eadc; }
+    .menu-list { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .menu-item { padding: 18px; border: 1px solid rgba(255,255,255,.26); border-radius: 16px; background: rgba(255,255,255,.08); }
+    .menu-item strong { display: block; margin-bottom: 4px; color: var(--gold); font-size: 1.05rem; }
+    .menu-item span { color: #e4eadc; font-size: .9rem; }
+    .concept-tag { display: inline-block; margin-top: 16px; padding: 5px 9px; border-radius: 7px; background: rgba(255,255,255,.12); color: white; font-size: .78rem; }
+    .catering { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 28px; padding: 40px; border-radius: 24px; background: #f2dfbd; }
+    .catering h2 { font-size: clamp(2rem,4vw,2.7rem); }
+    .catering p { max-width: 620px; margin: 0; color: #5d574a; }
+    .catering .button { background: var(--ink); color: white; white-space: nowrap; }
+    .faq { display: grid; grid-template-columns: .75fr 1.25fr; gap: 60px; }
+    .faq-list details { padding: 18px 0; border-bottom: 1px solid var(--line); }
+    .faq-list summary { cursor: pointer; font-weight: 800; font-size: 1.06rem; }
+    .faq-list p { margin: 10px 0 0; color: var(--muted); }
+    .footer { padding: 48px 20px 86px; background: var(--ink); color: white; }
+    .footer-inner { width: min(1180px, 100%); margin: auto; display: flex; align-items: start; justify-content: space-between; gap: 30px; }
+    .footer p { max-width: 570px; margin: 10px 0 0; color: #cbc6b9; font-size: .9rem; }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+    .footer-links a { color: var(--gold); text-decoration: none; }
+    .mobile-actions { display: none; }
+    :focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+    @media (max-width: 800px) {
+      .nav-wrap { width: min(100% - 32px, 1180px); min-height: 68px; }
+      .nav-links { gap: 14px; }
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero-inner { width: min(100% - 32px, 1180px); grid-template-columns: 1fr; gap: 12px; padding: 58px 0 42px; }
+      .hero-art { min-height: 300px; }
+      .art-card { width: min(76vw, 390px); }
+      .location-card { grid-template-columns: 1fr; }
+      .map-panel { min-height: 270px; }
+      .steps { grid-template-columns: 1fr; }
+      .step { min-height: auto; }
+      .menu-feature { grid-template-columns: 1fr; gap: 24px; }
+      .faq { grid-template-columns: 1fr; gap: 15px; }
+      .catering { grid-template-columns: 1fr; }
+      .catering .button { justify-self: start; }
+      .footer-inner { flex-direction: column; }
+      .mobile-actions { position: fixed; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; z-index: 20; bottom: 10px; left: 10px; right: 10px; padding: 8px; border: 1px solid rgba(255,255,255,.12); border-radius: 18px; background: rgba(25,25,20,.96); box-shadow: 0 8px 28px rgba(0,0,0,.28); }
+      .mobile-actions .button { min-height: 46px; font-size: .9rem; }
+    }
+    @media (max-width: 430px) {
+      .notice { font-size: .72rem; }
+      .brand { font-size: 1rem; }
+      .hero-copy { font-size: 1rem; }
+      .section { padding: 68px 0; }
+      .menu-list { grid-template-columns: 1fr; }
+      .location-info { padding: 24px; }
+      .footer { padding-bottom: 110px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="notice">Unofficial concept preview · Sample details need Jarocho’s confirmation</div>
+  <header class="site-header" id="top">
+    <div class="nav-wrap">
+      <a class="brand" href="#top" aria-label="Jarocho’s Birria home"><span class="brand-mark" aria-hidden="true">J</span><span>Jarocho’s Birria</span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#find-us">Find us</a><a href="#menu">Menu</a><a href="#catering">Catering</a><a class="nav-cta" href="#find-us">Get directions</a>
+      </nav>
+    </div>
+  </header>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">A San Diego food truck concept</div>
+        <h1 id="hero-title">Good birria.<br>Find your way.</h1>
+        <p class="hero-copy">A clearer way to see where Jarocho is serving, check the latest stop, and get directions before heading out.</p>
+        <div class="hero-actions"><a class="button button-primary" href="#find-us">Find the truck</a><a class="button button-secondary" href="https://www.jarochofoodtruck.com/" target="_blank" rel="noopener">Visit current website</a></div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Illustrative artwork inspired by birria tacos, created for this website concept">
+        <span class="art-spark one" aria-hidden="true">✦</span><div class="art-card" aria-hidden="true"></div><span class="art-spark two" aria-hidden="true">✦</span>
+        <div class="art-caption">Concept artwork — not a photo of Jarocho’s actual food</div>
+      </div>
+    </div>
+  </section>
+  <main>
+    <section class="section location-section" id="find-us">
+      <div class="section-heading"><div class="eyebrow">The most important stop</div><h2>Where can you find Jarocho?</h2><p>Because a food truck can move, this concept puts the day’s location and directions front and center.</p></div>
+      <div class="location-card">
+        <div class="location-info">
+          <span class="live-label">Example stop · verify before visiting</span>
+          <h2>Find the truck today</h2>
+          <p class="address">9650 Mira Mesa Blvd<br>San Diego, CA 92126</p>
+          <p class="address-note">Behind Best Buy · sample address shown in public business content</p>
+          <div class="location-actions"><a class="button button-primary" href="https://www.google.com/maps/dir/?api=1&amp;destination=9650%20Mira%20Mesa%20Blvd%2C%20San%20Diego%2C%20CA%2092126" target="_blank" rel="noopener">Get directions</a><a class="button button-light" href="https://www.instagram.com/jarochosbirria/" target="_blank" rel="noopener">Check Instagram Story</a></div>
+          <p class="verify-note"><strong>Before you go:</strong> This is an example stop, not a live truck location. Check Jarocho’s official Instagram Story for the current stop and hours. A real site could show the owner-updated location and the time it was last confirmed.</p>
+        </div>
+        <div class="map-panel" aria-label="Illustrative map panel for the sample address"><div class="map-pin" aria-hidden="true"><span>✦</span></div><div class="map-label">Sample stop · Mira Mesa</div></div>
+      </div>
+    </section>
+    <section class="section" aria-labelledby="plan-title">
+      <div class="section-heading"><div class="eyebrow">A simpler visit</div><h2 id="plan-title">Three quick steps to your stop</h2><p>Make it easy for hungry customers to go from checking the schedule to starting their trip.</p></div>
+      <div class="steps">
+        <article class="step"><div class="step-icon" aria-hidden="true">◷</div><h3>Check today’s update</h3><p>See the location and hours the team most recently confirmed.</p></article>
+        <article class="step"><div class="step-icon" aria-hidden="true">⌖</div><h3>Open directions</h3><p>Tap once to send the confirmed address to Google Maps.</p></article>
+        <article class="step"><div class="step-icon" aria-hidden="true">♡</div><h3>Check before setting out</h3><p>Use the official social update if plans or the stop change.</p></article>
+      </div>
+    </section>
+    <section class="section" id="menu">
+      <div class="menu-feature">
+        <div><div class="eyebrow">Menu preview</div><h2>Know what to look for.</h2><p>A redesigned page can give the menu a clear, readable home and direct visitors to current ordering options.</p><span class="concept-tag">Menu items and prices require owner confirmation</span></div>
+        <div class="menu-list">
+          <div class="menu-item"><strong>Birria favorites</strong><span>Owner-approved menu items can be featured here.</span></div>
+          <div class="menu-item"><strong>Something to sip</strong><span>Add available drinks and sizes after confirmation.</span></div>
+          <div class="menu-item"><strong>Today’s menu</strong><span>Highlight any daily specials the team wants to share.</span></div>
+          <div class="menu-item"><strong>Order or ask</strong><span>Link to the current ordering page or contact option.</span></div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="catering">
+      <div class="catering"><div><div class="eyebrow">For gatherings</div><h2>Planning a group event?</h2><p>The current site offers a catering quote option. This concept keeps that next step easy to find and can make the inquiry process clearer on phones.</p></div><a class="button" href="https://www.jarochofoodtruck.com/" target="_blank" rel="noopener">Ask about catering</a></div>
+    </section>
+    <section class="section faq" id="questions">
+      <div class="section-heading"><div class="eyebrow">Good to know</div><h2>Quick questions</h2><p>Helpful answers reduce uncertainty before someone makes the drive.</p></div>
+      <div class="faq-list">
+        <details><summary>Is the address on this demo current?</summary><p>No. It is an example address from public business content and is not presented as today’s stop. Confirm the current location and hours on Jarocho’s official channels before visiting.</p></details>
+        <details><summary>Where should I check for the truck’s latest location?</summary><p>The current location page directs visitors to check Jarocho’s Instagram Story for the day’s location and updates.</p></details>
+        <details><summary>Can I request catering?</summary><p>The current website has a catering quote option. Use Jarocho’s official website to ask about availability and details.</p></details>
+      </div>
+    </section>
+  </main>
+  <footer class="footer"><div class="footer-inner"><div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true">J</span><span>Jarocho’s Birria</span></a><p>Unofficial website concept for owner review. Sample address and proposed content should be checked with Jarocho before publication.</p></div><div class="footer-links"><a href="https://www.jarochofoodtruck.com/" target="_blank" rel="noopener">Official website</a><a href="https://www.instagram.com/jarochosbirria/" target="_blank" rel="noopener">Instagram</a><a href="#top">Back to top</a></div></div></footer>
+  <div class="mobile-actions" aria-label="Quick actions"><a class="button button-primary" href="#find-us">Find the truck</a><a class="button button-secondary" href="https://www.google.com/maps/dir/?api=1&amp;destination=9650%20Mira%20Mesa%20Blvd%2C%20San%20Diego%2C%20CA%2092126" target="_blank" rel="noopener">Directions</a></div>
+</body>
+</html>
